@@ -1,16 +1,17 @@
-# Quadrilateral Quest
+# Quadrilateral Angle Toolkit
 
-Quadrilateral Quest is a self-contained static web app for learning quadrilaterals.
+Static practice web app for quadrilateral angle problems.
 
-## What it includes
+## Features
 
-- Shape guide cards for square, rectangle, parallelogram, rhombus, trapezoid/trapezium, kite, and general quadrilaterals
-- Interactive explorer with sliders for dimensions
-- Diagram toggles for diagonals, symmetry lines, and angle hints
-- Live area/perimeter/property updates
-- Comparison table across quadrilateral families
-- Mystery shape classification challenge with score tracking and hints
+- 4 tabs with different quadrilateral angle problem types
+- generated problems with difficulty selector
+- choose 3, 5, or 10 problems
+- floating check-all button
+- score tracker
+- per-problem dropdown hints and worked steps
+- simple canvas diagrams
 
-## How to use
+## Run
 
-Open `index.html` directly in a browser. No build step or server is required.
+Open `index.html` in a browser.

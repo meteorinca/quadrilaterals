@@ -1,218 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quadrilateral Quest</title>
-  <meta
-    name="description"
-    content="Explore squares, rectangles, parallelograms, rhombuses, trapezoids, kites, and general quadrilaterals with interactive visuals, comparison tools, and a classifying game."
-  >
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadrilateral Angle Toolkit</title>
+    <meta name="description"
+        content="Practice quadrilateral angle problems with four tabs, generated questions, hints, score tracking, and simple diagrams.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div class="page-shell">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Geometry Lab</p>
-        <h1>Quadrilateral Quest</h1>
-        <p class="hero-text">
-          Explore four-sided shapes, test patterns, and learn why a square is special without being the only star of the family.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#explorer">Open Explorer</a>
-          <a class="button secondary" href="#challenge">Try the Challenge</a>
-        </div>
-        <div class="hero-facts">
-          <div class="fact-pill">
-            <span class="fact-value">4</span>
-            <span class="fact-label">sides</span>
-          </div>
-          <div class="fact-pill">
-            <span class="fact-value">360°</span>
-            <span class="fact-label">inside angles total</span>
-          </div>
-          <div class="fact-pill">
-            <span class="fact-value">7+</span>
-            <span class="fact-label">key shape ideas</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <svg viewBox="0 0 360 300" aria-label="Animated quadrilateral collage">
-          <defs>
-            <linearGradient id="heroFillA" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f97316"></stop>
-              <stop offset="100%" stop-color="#facc15"></stop>
-            </linearGradient>
-            <linearGradient id="heroFillB" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#14b8a6"></stop>
-              <stop offset="100%" stop-color="#0f766e"></stop>
-            </linearGradient>
-            <linearGradient id="heroFillC" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0ea5e9"></stop>
-              <stop offset="100%" stop-color="#1d4ed8"></stop>
-            </linearGradient>
-          </defs>
-          <g class="float float-a">
-            <polygon points="56,70 160,50 200,130 96,150" fill="url(#heroFillA)"></polygon>
-          </g>
-          <g class="float float-b">
-            <polygon points="196,54 292,54 292,150 196,150" fill="url(#heroFillB)"></polygon>
-          </g>
-          <g class="float float-c">
-            <polygon points="126,176 196,140 262,182 216,248" fill="url(#heroFillC)"></polygon>
-          </g>
-          <path d="M32 230 C118 192, 200 278, 330 212" class="spark-path"></path>
-          <circle cx="60" cy="225" r="5" class="spark-dot"></circle>
-          <circle cx="176" cy="252" r="7" class="spark-dot spark-dot-alt"></circle>
-          <circle cx="304" cy="220" r="5" class="spark-dot"></circle>
-        </svg>
-      </div>
-    </header>
+    <div class="container">
+        <h1>📐 Quadrilateral Angle Toolkit</h1>
+        <div class="subtitle">Minimal, simple, functional practice for angle-chasing in quadrilaterals.</div>
 
-    <main>
-      <section class="panel overview" id="overview">
-        <div class="section-heading">
-          <p class="eyebrow">Start Here</p>
-          <h2>What makes a quadrilateral a quadrilateral?</h2>
+        <div class="intro">
+            <p><strong>Focus:</strong> each problem shows a quadrilateral with one angle marked <strong>x</strong>. Find the value of <strong>x</strong>.</p>
+            <p class="tip">💡 Use the hint button only if needed — the full worked steps stay hidden until you ask.</p>
         </div>
-        <div class="overview-grid">
-          <article class="overview-card highlight">
-            <h3>Family Rule</h3>
-            <p>Every quadrilateral has four sides, four vertices, and interior angles that add up to 360°.</p>
-          </article>
-          <article class="overview-card">
-            <h3>Parallel Clue</h3>
-            <p>Some quadrilaterals have one pair of parallel sides, some have two pairs, and some have none.</p>
-          </article>
-          <article class="overview-card">
-            <h3>Equal Parts</h3>
-            <p>Look for equal side lengths, equal angles, matching diagonals, and lines of symmetry to classify a shape.</p>
-          </article>
-          <article class="overview-card note-card">
-            <h3>Vocabulary Note</h3>
-            <p><strong>Trapezoid</strong> is common in U.S. classrooms. In many other places, the same shape is called a <strong>trapezium</strong>.</p>
-          </article>
-        </div>
-      </section>
 
-      <section class="panel cards-panel" id="families">
-        <div class="section-heading">
-          <p class="eyebrow">Shape Guide</p>
-          <h2>Meet the quadrilateral family</h2>
-        </div>
-        <div class="shape-cards" id="shapeCards"></div>
-      </section>
-
-      <section class="panel explorer-panel" id="explorer">
-        <div class="section-heading">
-          <p class="eyebrow">Interactive Explorer</p>
-          <h2>Pick a shape and test its properties</h2>
-        </div>
-        <div class="explorer-layout">
-          <aside class="explorer-controls">
-            <div class="shape-selector" id="shapeSelector" aria-label="Shape selector"></div>
-            <div class="control-box">
-              <h3>Dimensions</h3>
-              <div id="dimensionControls"></div>
+        <div class="progress-tracker" id="progressTracker">
+            <div class="progress-label">
+                <span class="progress-icon">🏆</span>
+                <span id="progressText">Session Score: 0 / 0</span>
             </div>
-            <div class="control-box">
-              <h3>Show on diagram</h3>
-              <label class="toggle-row">
-                <input type="checkbox" id="toggleDiagonals" checked>
-                <span>Diagonals</span>
-              </label>
-              <label class="toggle-row">
-                <input type="checkbox" id="toggleSymmetry" checked>
-                <span>Symmetry lines</span>
-              </label>
-              <label class="toggle-row">
-                <input type="checkbox" id="toggleAngles">
-                <span>Angle hints</span>
-              </label>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
             </div>
-            <div class="control-box explanation-box">
-              <h3>Why it fits</h3>
-              <p id="shapeExplanation"></p>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="parallel">
+                <span class="mode-icon">↔️</span>
+                <span class="mode-text">Parallel Sides</span>
+            </button>
+            <button class="mode-btn" data-mode="isosceles">
+                <span class="mode-icon">🪜</span>
+                <span class="mode-text">Trapezoids</span>
+            </button>
+            <button class="mode-btn" data-mode="cyclic">
+                <span class="mode-icon">⭕</span>
+                <span class="mode-text">Cyclic Quads</span>
+            </button>
+            <button class="mode-btn" data-mode="interior">
+                <span class="mode-icon">🔺</span>
+                <span class="mode-text">Interior Sum</span>
+            </button>
+        </div>
+
+        <div class="controls">
+            <div class="control-left">
+                <label>Problems:</label>
+                <select id="count">
+                    <option value="3" selected>3</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <label>Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
             </div>
-          </aside>
-
-          <div class="explorer-stage">
-            <div class="diagram-card">
-              <svg id="shapeDiagram" viewBox="0 0 420 320" aria-label="Quadrilateral diagram"></svg>
+            <div class="control-right">
+                <button class="btn btn-new" id="btnNew">🔄 New Problems</button>
             </div>
-            <div class="stats-grid">
-              <article class="stat-card">
-                <span class="stat-label">Area</span>
-                <span class="stat-value" id="areaValue">0 square units</span>
-              </article>
-              <article class="stat-card">
-                <span class="stat-label">Perimeter</span>
-                <span class="stat-value" id="perimeterValue">0 units</span>
-              </article>
-              <article class="stat-card">
-                <span class="stat-label">Parallel sides</span>
-                <span class="stat-value" id="parallelValue">None</span>
-              </article>
-              <article class="stat-card">
-                <span class="stat-label">Symmetry</span>
-                <span class="stat-value" id="symmetryValue">None</span>
-              </article>
-            </div>
-            <div class="hint-card" id="hintCard"></div>
-          </div>
         </div>
-      </section>
 
-      <section class="panel compare-panel" id="compare">
-        <div class="section-heading">
-          <p class="eyebrow">Compare</p>
-          <h2>Which properties match?</h2>
-        </div>
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Shape</th>
-                <th>2 pairs parallel</th>
-                <th>All sides equal</th>
-                <th>4 right angles</th>
-                <th>Typical area idea</th>
-              </tr>
-            </thead>
-            <tbody id="compareBody"></tbody>
-          </table>
-        </div>
-      </section>
+        <div class="reference-cards" id="reference-cards"></div>
 
-      <section class="panel challenge-panel" id="challenge">
-        <div class="section-heading">
-          <p class="eyebrow">Mystery Shape Challenge</p>
-          <h2>Read the clues, then classify the shape</h2>
-        </div>
-        <div class="challenge-top">
-          <p class="challenge-intro">
-            Score a point for each correct answer. Use the hint if you need it, then check the explanation to learn from the clues.
-          </p>
-          <div class="score-chip" id="scoreChip">Score: 0 / 0</div>
-        </div>
-        <div class="challenge-card">
-          <div class="challenge-clues">
-            <h3>Clues</h3>
-            <ul id="clueList"></ul>
-          </div>
-          <div class="challenge-actions" id="challengeOptions"></div>
-          <div class="challenge-feedback" id="challengeFeedback"></div>
-          <div class="challenge-buttons">
-            <button class="button secondary" id="hintButton" type="button">Show Hint</button>
-            <button class="button primary" id="nextButton" type="button">Next Mystery</button>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+        <div id="quiz"></div>
 
-  <script src="app.js"></script>
+        <div class="feedback" id="globalFeedback"></div>
+
+        <div class="tips-container">
+            <details id="hints-details">
+                <summary>📚 <span id="hints-title">Angle Rules & Quick Reminders</span></summary>
+                <div class="tips-content">
+                    <div id="method-content"></div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <button class="floating-check-btn" id="btnCheck">✓ Check All Answers</button>
+
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
 </body>
+
 </html>
