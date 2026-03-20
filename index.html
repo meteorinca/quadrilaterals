@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quadrilateral Angle Toolkit</title>
+    <title>Quadrilateral Toolkit</title>
     <meta name="description"
-        content="Practice quadrilateral angle problems with four tabs, generated questions, hints, score tracking, and simple diagrams.">
+        content="Practice quadrilateral angle and classification problems with generated questions, hints, score tracking, and simple diagrams.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
@@ -16,12 +16,12 @@
 
 <body>
     <div class="container">
-        <h1>📐 Quadrilateral Angle Toolkit</h1>
-        <div class="subtitle">Minimal, simple, functional practice for angle-chasing in quadrilaterals.</div>
+        <h1>📐 Quadrilateral Toolkit</h1>
+        <div class="subtitle">Simple generated practice for quadrilateral angles and classification.</div>
 
         <div class="intro">
-            <p><strong>Focus:</strong> each problem shows a quadrilateral with one angle marked <strong>x</strong>. Find the value of <strong>x</strong>.</p>
-            <p class="tip">💡 Use the hint button only if needed — the full worked steps stay hidden until you ask.</p>
+            <p><strong>Practice modes:</strong> solve for unknown angles, analyze sets of quadrilaterals, and identify quadrilateral types from simple diagrams.</p>
+            <p class="tip">💡 Hints and worked steps stay hidden until you click the hint button or miss a problem.</p>
         </div>
 
         <div class="progress-tracker" id="progressTracker">
@@ -35,22 +35,13 @@
         </div>
 
         <div class="mode-selector">
-            <button class="mode-btn active" data-mode="parallel">
-                <span class="mode-icon">↔️</span>
-                <span class="mode-text">Parallel Sides</span>
-            </button>
-            <button class="mode-btn" data-mode="isosceles">
-                <span class="mode-icon">🪜</span>
-                <span class="mode-text">Trapezoids</span>
-            </button>
-            <button class="mode-btn" data-mode="cyclic">
-                <span class="mode-icon">⭕</span>
-                <span class="mode-text">Cyclic Quads</span>
-            </button>
-            <button class="mode-btn" data-mode="interior">
-                <span class="mode-icon">🔺</span>
-                <span class="mode-text">Interior Sum</span>
-            </button>
+            <button class="mode-btn active" data-mode="parallel"><span class="mode-icon">↔️</span><span class="mode-text">Parallel Sides</span></button>
+            <button class="mode-btn" data-mode="isosceles"><span class="mode-icon">🪜</span><span class="mode-text">Trapezoids</span></button>
+            <button class="mode-btn" data-mode="cyclic"><span class="mode-icon">⭕</span><span class="mode-text">Cyclic Quads</span></button>
+            <button class="mode-btn" data-mode="interior"><span class="mode-icon">🔺</span><span class="mode-text">Interior Sum</span></button>
+            <button class="mode-btn" data-mode="analyze"><span class="mode-icon">🧩</span><span class="mode-text">Analyze Sets</span></button>
+            <button class="mode-btn" data-mode="oneparallel"><span class="mode-icon">➡️</span><span class="mode-text">One Pair Parallel</span></button>
+            <button class="mode-btn" data-mode="twoparallel"><span class="mode-icon">⇄</span><span class="mode-text">Two Pairs Parallel</span></button>
         </div>
 
         <div class="controls">
@@ -74,17 +65,13 @@
         </div>
 
         <div class="reference-cards" id="reference-cards"></div>
-
         <div id="quiz"></div>
-
         <div class="feedback" id="globalFeedback"></div>
 
         <div class="tips-container">
             <details id="hints-details">
-                <summary>📚 <span id="hints-title">Angle Rules & Quick Reminders</span></summary>
-                <div class="tips-content">
-                    <div id="method-content"></div>
-                </div>
+                <summary>📚 <span id="hints-title">Rules & Quick Reminders</span></summary>
+                <div class="tips-content"><div id="method-content"></div></div>
             </details>
         </div>
     </div>

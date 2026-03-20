@@ -339,6 +339,18 @@ summary::-webkit-details-marker { display: none; }
   cursor: pointer;
   z-index: 100;
 }
+.answer-block { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.table-wrap { width: 100%; overflow-x: auto; }
+.mini-table { width: 100%; border-collapse: collapse; min-width: 420px; }
+.mini-table th, .mini-table td { border: 1px solid var(--gray-200); padding: 10px; text-align: center; }
+.mini-table th:first-child, .mini-table td:first-child { text-align: left; }
+.mini-select { padding: 8px 10px; border: 2px solid var(--gray-300); border-radius: var(--radius-md); font-weight: 700; }
+.check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; width: 100%; }
+.check-chip { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 2px solid var(--gray-200); border-radius: var(--radius-md); background: white; font-weight: 700; }
+.check-chip.correct { border-color: var(--success); background: #ecfdf5; }
+.check-chip.wrong { border-color: var(--error); background: #fef2f2; }
+.wide-canvas { max-width: 340px; }
+
 @media (max-width: 680px) {
   .container { padding: 18px; }
   h1 { font-size: 1.85rem; }
